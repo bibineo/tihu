@@ -1,0 +1,37 @@
+{
+  "name": "pelican-skyride",
+  "version": "1.0.0",
+  "description": "云端飞骑 · Offline 3D pelican sky cycling game",
+  "main": "index.html",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs",
+    "test:browser": "node preview.mjs sizes qa mobile",
+    "test:flight": "node preview.mjs flight",
+    "start": "node --env-file-if-exists=.env server/start.js",
+    "dev": "node --env-file-if-exists=.env server/start.js --local",
+    "test:server": "node server/test.mjs",
+    "test:online": "node server/test.mjs --browser"
+  },
+  "private": true,
+  "license": "MIT",
+  "author": "neolee_ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bibineo/tihu.git"
+  },
+  "homepage": "https://tihu.dfunapp.com",
+  "bugs": {
+    "url": "https://github.com/bibineo/tihu/issues"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.61.0",
+    "three": "0.185.1"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

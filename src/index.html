@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#113748">
+  <meta name="skyride-api-origin" content="">
+  <title>云端飞骑 · Pelican Skyride</title>
+  <style>/*STYLE*/</style>
+</head>
+<body data-mode="menu">
+<canvas id="world" data-i18n-label="canvasLabel" aria-label="鹈鹕骑自行车的 3D 空中跑酷游戏"></canvas>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="paint" x1=".2" x2=".35" y1=".2" y2="1"><stop stop-color="#fffff2"/><stop offset=".68" stop-color="#fff7d8"/><stop offset="1" stop-color="#ffdc92"/></linearGradient>
+  <linearGradient id="metal" x2=".32" y2="1"><stop stop-color="#fff4b0"/><stop offset="1" stop-color="#e2a739"/></linearGradient>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z" stroke="none"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" stroke-linejoin="round"/><path d="M15.5 8a5.7 5.7 0 010 8M18.5 5a9.6 9.6 0 010 14" fill="none" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" stroke-linejoin="round"/><path d="M16 9l6 6m0-6l-6 6" fill="none" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke-width="2.25" stroke-linejoin="round"/></symbol>
+  <symbol id="exit" viewBox="0 0 24 24"><path d="M4 10h6V4m4 0v6h6m0 4h-6v6m-4 0v-6H4" fill="none" stroke-width="2"/></symbol>
+  <symbol id="coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.7" fill="#b56604" stroke="#ffde5d"/><circle cx="15" cy="14.8" r="13.35" fill="#ffba08" stroke="url(#metal)" stroke-width="2.4"/><circle cx="15" cy="14.8" r="10.4" fill="none" stroke="#e88805" stroke-width="1.5"/><path d="M15 5l7 10-7 10-7-10z" fill="#fff18a"/><path d="M15 5v10H8z" fill="white"/></symbol>
+  <symbol id="trophy" viewBox="0 0 24 24"><path d="M5.6 3h12.8v4c0 4.5-2 7.1-5.25 8v2c0 1.8 2.5 2 4.2 2v2h-11v-2c1.7 0 4.5-.2 4.5-2v-2C7.6 14.1 5.6 11.5 5.6 7z"/><path d="M6 5H2q0 7 7 7m9-7h4q0 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 5l2.3 3.3L12 12 9.7 8.3z" fill="#99713a"/></symbol>
+  <symbol id="wing" viewBox="0 0 90 42"><path d="M1 2q32 5 80 5l8 12C49 13 22 22 1 2M21 20q18 9 61 5l-5-6q-17-3-56 1M44 30q18 10 34 3l-2-4z"/></symbol>
+  <symbol id="crest" viewBox="0 0 260 78">
+   <g fill="url(#metal)"><use href="#wing" x="1" y="18" width="102" height="48"/><use href="#wing" x="1" y="18" width="102" height="48" transform="translate(260) scale(-1 1)"/>
+   <path d="M130 0l4 15h-8zm0 78l-4-15h8zM92 39l12-3v6zm76 0l-12 3v-6z"/>
+   <path d="M130 20l6 13 12 6-12 5-6 14-6-14-12-5 12-6z"/>
+   <path d="M130 27v12l-4-4z" fill="#fff9d6"/></g>
+   <g fill="none" stroke="url(#metal)"><circle cx="130" cy="39" r="22" stroke-width="2.6"/><circle cx="130" cy="39" r="27"/><path d="M110 19l40 40m0-40l-40 40" stroke-width="2.2" stroke-dasharray="12 32 12"/></g>
+  </symbol>
+  <!-- Hand-lettered title -->
+  <g id="glyphs" fill-rule="evenodd">
+   <path d="M19 21Q45 19 70 11L83 19 31 30ZM3 47Q45 43 82 32L96 41Q81 40 50 46L56 49Q43 65 25 78L72 72 60 56Q84 60 92 78L86 95 75 78Q36 85 17 93L5 81 14 78Q30 63 35 48L13 55Z"/>
+   <path transform="translate(101)" d="M14 11L29 16 29 27 21 32ZM0 37L30 29 40 34 9 44ZM6 48Q20 52 21 63L14 72ZM26 40L38 44 24 71 39 65 13 85 4 91 0 79 16 74ZM42 17L52 21 51 33 60 31 57 6 71 10 68 30 79 28 81 14 94 18 88 36 80 35 46 42 42 35ZM37 49L88 39 98 46 71 50 62 59 83 55 88 52 97 58 92 89 82 99 75 88 82 87 85 63 77 65 75 88 69 93 67 66 62 67 60 90 54 94 52 68 48 69 46 93 38 99 37 60 45 62 53 60 55 53 42 55Z"/>
+   <path transform="translate(208)" d="M2 20L49 13 55 8 67 15 60 22Q57 35 59 42L78 20 90 27 62 45Q89 47 91 60L84 66Q74 55 59 49Q66 76 86 81L92 63Q91 81 98 90L93 96Q71 96 57 77 42 59 45 23L15 32Z"/>
+   <path transform="translate(308)" d="M0 20L24 15 29 11 41 17 36 23 30 48 34 45 42 51 39 72 32 93 23 99 13 86 24 86 29 59 8 65 3 60 8 30 19 34 14 54 21 52 25 24 9 28ZM1 76L24 67 18 76 7 86ZM43 23L60 20 60 5 75 10 72 18 85 15 95 21 71 25 68 28Q85 29 93 37L87 44Q79 38 65 32L46 46Q56 35 58 27L48 30ZM38 49L89 40 100 47 89 49 88 88 79 99 65 87 77 87 78 50 45 56ZM44 58L52 60 64 56 67 54 76 59 70 80 54 82 47 88ZM54 66L54 76 61 74 64 64Z"/>
+  </g>
+ </defs>
+</svg>
+<div id="shade"></div>
+<nav aria-label="游戏选项" data-i18n-label="options">
+  <select id="language" data-i18n-label="language" aria-label="界面语言" title="界面语言">
+    <option value="zh-CN" lang="zh-CN">中文</option>
+    <option value="en" lang="en">English</option>
+  </select>
+  <button id="audio" class="circle" aria-label="关闭声音" title="关闭声音"><svg><use href="#sound"/></svg></button>
+  <button id="fullscreen" class="circle" aria-label="全屏" title="全屏"><svg><use href="#full"/></svg></button>
+  <button id="pauseButton" data-i18n-label="pause" class="circle" aria-label="暂停" title="暂停"><svg><use href="#pause"/></svg></button>
+</nav>
+<div id="onlineMenu" data-i18n-label="onlineOptions" aria-label="联机功能">
+  <button type="button" class="online-pill" data-board-open><svg aria-hidden="true"><use href="#trophy"/></svg><span data-i18n="boardShort">全球榜</span></button>
+  <div id="credit">
+    <span>made by neolee_ai</span>
+    <a href="https://x.com/neolee_ai" target="_blank" rel="noopener noreferrer" aria-label="在 X 上查看 neolee_ai" data-i18n-label="creatorProfile">X / Twitter <span aria-hidden="true">↗</span></a>
+  </div>
+  <button type="button" id="account" class="online-pill" hidden></button>
+  <span id="authStatus" role="status" hidden></span>
+</div>
+<div id="menuLayout">
+<section id="home">
+  <h1 aria-label="云端飞骑" data-i18n-label="gameName">
+    <svg class="crest" viewBox="0 0 260 78"><use href="#crest"/></svg>
+    <svg class="title" viewBox="-11 -2 442 116" aria-hidden="true">
+    <g transform="translate(10) skewX(-8)">
+      <use href="#glyphs" y="4" fill="#122d38" stroke="#113344" stroke-width="5" stroke-linejoin="round"/>
+      <use href="#glyphs" y="2" fill="#c98a36" stroke="#f3bf60" stroke-width="2.4" stroke-linejoin="round"/>
+      <use href="#glyphs" fill="url(#paint)" stroke="#fff6d4" stroke-width="1.2"/>
+    </g></svg>
+    <span class="subtitle sides" aria-hidden="true">PELICAN SKYRIDE</span>
+    <span class="english-title" aria-hidden="true"><span>Pelican</span><strong>Skyride</strong></span>
+  </h1>
+  <div class="record"><svg><use href="#trophy"/></svg><span data-i18n="localBest">最高纪录</span> <b id="homeBest">0</b> <span data-i18n="points">分</span></div>
+  <button class="primary" id="start"><i></i><span><svg viewBox="0 0 18 22"><path d="M2 2L17 11 2 20Z" stroke-width="2" stroke-linejoin="round"/></svg><span class="start-label" data-i18n="start">开始骑行</span></span></button>
+</section>
+<div id="legend">
+  <div><kbd>←</kbd><kbd>→</kbd><span data-i18n="changeLane">换道</span></div><div><kbd data-i18n="spaceKey">空格</kbd><span data-i18n="jumpControls">跳跃 / 二段跳</span></div><div><kbd>Esc</kbd><span data-i18n="pause">暂停</span></div>
+</div>
+<div id="touchLegend" data-i18n="touchControls">左右滑动换道　·　上滑或轻点跳跃　·　可二段跳</div>
+</div>
+<div id="hud">
+ <div class="stats"><svg><use href="#coin"/></svg><b id="total">0</b><span class="split"></span><b id="score">0</b><small data-i18n="points">分</small></div>
+ <div class="meter"><span id="distance">0</span> <span data-i18n="metres">米</span> <em></em><svg><use href="#trophy"/></svg><span id="top">0</span></div>
+</div>
+<div id="hint"></div>
+<div id="bonus">+10</div>
+<div id="controls">
+  <button data-step="-1" data-i18n-label="left" aria-label="向左换道">‹</button><button data-step="1" data-i18n-label="right" aria-label="向右换道">›</button><button data-step="0" data-i18n-label="jump" aria-label="跳跃">↑</button>
+</div>
+<div id="veil">
+  <section id="panel" role="dialog" aria-modal="true" aria-labelledby="label">
+    <svg class="crest" viewBox="0 0 260 78"><use href="#crest"/></svg>
+    <h2 id="label"></h2>
+    <p id="detail"></p>
+    <div id="rating"><span id="points">0</span> <span data-i18n="points">分</span></div>
+    <div id="resultStats">
+      <div><strong id="coinResult">0</strong><span data-i18n="collected">收集金币</span></div>
+      <div><strong id="lengthResult">0</strong><span data-i18n="distanceRidden">骑行米数</span></div>
+      <div><strong id="recordResult">0</strong><span data-i18n="highScore">最高分</span></div>
+    </div>
+    <div id="tips"><span data-i18n="tipScore">沿着金币的弧线起跳，每枚金币计 10 分。</span><br><span data-i18n="tipHazards">高塔必须换道，断桥可以用二段跳飞越。</span></div>
+    <div id="resultAuth" hidden>
+      <p data-i18n="resultSignInNotice">登录 X 后开始的游戏，成绩才能计入全球排行榜。</p>
+      <button type="button" id="resultSignIn" data-i18n="resultSignIn" hidden>登录 X，参与全球排名</button>
+    </div>
+    <button id="again" class="primary"><i></i><span></span></button>
+    <p id="uploadStatus" role="status" hidden></p>
+    <div class="result-links">
+      <button id="back" data-i18n="back">返回主页</button>
+      <button type="button" data-board-open id="resultBoard" data-i18n="boardShort">全球榜</button>
+    </div>
+  </section>
+</div>
+<dialog id="startPrompt" aria-labelledby="startPromptTitle" aria-describedby="startPromptMessage">
+  <h2 id="startPromptTitle" data-i18n="startPromptTitle">参与全球排行榜？</h2>
+  <p id="startPromptMessage" data-i18n="startPromptMessage">使用社媒账号登录，游戏成绩可以同步到全球排行榜。现在登录吗？</p>
+  <div class="start-prompt-actions">
+    <button type="button" id="startLogin" data-i18n="startLogin">是，登录 Twitter</button>
+    <button type="button" id="startOffline" data-i18n="startOffline" autofocus>否，单机游玩</button>
+  </div>
+</dialog>
+<dialog id="board" aria-labelledby="boardTitle">
+  <div class="board-top">
+    <span class="board-emblem"><svg aria-hidden="true"><use href="#trophy"/></svg></span>
+    <div>
+      <h2 id="boardTitle" data-i18n="boardTitle">全球排行榜</h2>
+      <p id="boardInfo" data-i18n="boardInfo">前 500 名 · 每 5 分钟更新</p>
+    </div>
+    <button type="button" id="closeBoard" data-i18n-label="closeBoard" class="circle" aria-label="关闭排行榜">×</button>
+  </div>
+  <div id="boardAccount">
+    <p id="boardIdentity"></p>
+    <button type="button" id="signIn" data-i18n="signIn" hidden>通过 X 登录</button>
+    <button type="button" id="signOut" data-i18n="signOut" hidden>退出登录</button>
+  </div>
+  <div id="rankViewport">
+    <p id="rankStatus" role="status"></p>
+    <table id="rankTable" hidden>
+      <thead><tr><th scope="col" data-i18n="position">排名</th><th scope="col" data-i18n="player">玩家</th><th scope="col" data-i18n="score">积分</th><th scope="col" data-i18n="distance">距离</th></tr></thead>
+      <tbody id="rankRows"></tbody>
+    </table>
+  </div>
+  <footer id="boardFooter" hidden>
+    <button type="button" id="rankPrev" data-i18n="previousPage">上一页</button><span id="rankPage"></span><button type="button" id="rankNext" data-i18n="nextPage">下一页</button>
+  </footer>
+  <section id="myRank" hidden aria-live="polite" aria-labelledby="myRankLabel">
+    <h3 id="myRankLabel" data-i18n="myRank">我的名次</h3>
+    <p id="myRankStatus"></p>
+    <div id="myRankDetails" hidden>
+      <strong id="myRankPosition"></strong>
+      <div id="myRankPlayer"></div>
+      <div class="my-rank-score"><strong id="myRankScore"></strong><span id="myRankDistance"></span></div>
+    </div>
+  </section>
+</dialog>
+<div id="support" data-i18n="support" hidden>无法启动 3D 画面。请使用支持 WebGL 2 的浏览器，并开启硬件加速。</div>
+<script>/*CODE*/</script>
+</body></html>

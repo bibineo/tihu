@@ -1,0 +1,48 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?Set the public game HTTPS origin}
+      API_ORIGIN: ${API_ORIGIN:?Set the public API HTTPS origin}
+      X_CLIENT_ID: ${X_CLIENT_ID:-}
+      X_CLIENT_SECRET: ${X_CLIENT_SECRET:-}
+      PGHOST: db
+      PGDATABASE: skyride
+      PGUSER: skyride
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set a PostgreSQL password}
+      TRUST_PROXY: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: skyride
+      POSTGRES_USER: skyride
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a PostgreSQL password}
+    volumes:
+      - skyride-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U skyride -d skyride"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?Set the public game HTTPS origin}
+      API_ORIGIN: ${API_ORIGIN:?Set the public API HTTPS origin}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - skyride-certificates:/data
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - app
+volumes:
+  skyride-postgres:
+  skyride-certificates:

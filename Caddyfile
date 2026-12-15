@@ -1,0 +1,8 @@
+{$APP_ORIGIN}, {$API_ORIGIN} {
+  request_body {
+    max_size 256KB
+  }
+  reverse_proxy app:8080 {
+    header_up X-Real-IP {remote_host}
+  }
+}

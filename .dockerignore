@@ -1,0 +1,14 @@
+node_modules
+.env
+.env.*
+.local-pg
+preview
+recordings
+docs
+.git
+.DS_Store
+*.log
+*.pem
+*.key
+*.dump
+*.backup
