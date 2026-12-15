@@ -4,7 +4,7 @@
 
 骑上自行车，和鹈鹕一起穿过浮空岛、断桥与金环。
 
-[在线游玩](https://tihu.dfunapp.com) · [作者 X](https://x.com/neolee_ai) · [游戏发布帖](https://x.com/neolee_ai/status/2132313587297538247) · [English](README.en.md)
+[在线游玩](https://tihu.dfunapp.com) · [作者 X](https://x.com/neolee_ai) · [游戏发布帖](https://x.com/neolee_ai/status/2132476894821884382) · [English](README.en.md)
 
 </div>
 
@@ -20,7 +20,7 @@
 
 ![一局结束后的金币、距离和积分结算](docs/images/score.jpg)
 
-截图来自游戏运行画面。实玩演示见[游戏发布帖](https://x.com/neolee_ai/status/2132313587297538247)。
+截图来自游戏运行画面。实玩演示见[游戏发布帖](https://x.com/neolee_ai/status/2132476894821884382)。
 
 ## 可以玩到什么
 
@@ -108,6 +108,6 @@ compose.yaml         应用、PostgreSQL 与 HTTPS 服务
 
 ## 作者与许可
 
-由 [neolee_ai](https://x.com/neolee_ai) 制作。欢迎在 [X 游戏发布帖](https://x.com/neolee_ai/status/2132313587297538247)交流游玩体验，也可以在 [Issues](https://github.com/bibineo/tihu/issues) 报告问题。
+由 [neolee_ai](https://x.com/neolee_ai) 制作。欢迎在 [X 游戏发布帖](https://x.com/neolee_ai/status/2132476894821884382)交流游玩体验，也可以在 [Issues](https://github.com/bibineo/tihu/issues) 报告问题。
 
 项目代码和原创素材采用 [MIT License](LICENSE)。第三方依赖保留各自许可证，详见[第三方声明](THIRD_PARTY_NOTICES.md)。Three.js 的 MIT 许可文本也嵌入了独立网页。
